@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RouteX by DAHAB</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{--bg:#0b0f17;--card:#131a26;--card2:#1a2231;--line:#233047;--txt:#e8eefc;--mut:#8a99b3;
+    --primary:#ff6b35;--green:#22c55e;--red:#ef4444;--amber:#f59e0b}
+  body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:40px}
+  .hidden{display:none!important}
+  .wrap{max-width:520px;margin:0 auto;padding:0 14px}
+  header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#1a2231,#0f1720);
+    border-bottom:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .logo{font-size:20px;font-weight:800}.logo span{color:var(--primary)}
+  .hdr-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .tabs{display:flex;gap:6px}
+  .tabs button,.ghost-sm{background:transparent;border:1px solid var(--line);color:var(--mut);padding:6px 10px;
+    border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit;font-weight:600}
+  .tabs button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+  .card h2{font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .badge{font-size:11px;background:var(--card2);color:var(--mut);padding:3px 8px;border-radius:6px}
+  .muted{color:var(--mut);font-size:13px}.sm{font-size:12px}.center{text-align:center}
+  .green{color:var(--green)}
+  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card2);
+    color:var(--txt);font-family:inherit;font-size:14px;margin-top:8px;outline:none}
+  input:focus,select:focus{border-color:var(--primary)}
+  .btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;background:var(--primary);color:#fff;
+    font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:10px}
+  .btn:disabled{background:#3a4354;color:#6b7688;cursor:not-allowed}
+  .btn.green{background:var(--green)}.btn.red{background:var(--red)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+  .btn.sm{padding:10px;font-size:13px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .row.nb{border:none;padding:6px 0}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .stat{background:var(--card2);border-radius:12px;padding:14px;border:1px solid var(--line)}
+  .stat .v{font-size:24px;font-weight:800;color:var(--primary)}.stat .l{font-size:12px;color:var(--mut)}
+  .vehicle{background:var(--card2);border-radius:12px;padding:14px;margin-top:10px;border:1px solid var(--line)}
+  .vehicle.dim{opacity:.6}
+  .v-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .v-name{font-weight:700;font-size:15px}
+  .v-tag{font-size:11px;padding:3px 8px;border-radius:6px;font-weight:700}
+  .tag-go{background:rgba(34,197,94,.15);color:var(--green)}
+  .tag-full{background:rgba(239,68,68,.15);color:var(--red)}
+  .tag-wait{background:rgba(245,158,11,.15);color:var(--amber)}
+  .seats-bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}
+  .seats-fill{height:100%;background:var(--green);transition:.3s}
+  .q-big{font-size:38px;font-weight:800;text-align:center;color:var(--primary);padding:8px 0}
+  .small-btn{padding:8px 12px;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;
+    font-family:inherit;background:var(--primary);color:#fff}
+  .small-btn:disabled{opacity:.4;cursor:not-allowed}
+  .small-btn.green-bg{background:var(--green)}
+  .small-btn.ghost-btn{background:transparent;border:1px solid var(--line);color:var(--txt)}
+  .p-item{display:flex;justify-content:space-between;align-items:center;background:var(--card2);padding:12px;
+    border-radius:10px;border:1px solid var(--line);margin-top:8px}
+  .nm{font-weight:600;font-size:14px}
+  .empty{text-align:center;padding:20px;color:var(--mut);font-size:13px}
+  .pill{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;
+    padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;z-index:999;opacity:0;
+    transition:.3s;pointer-events:none;max-width:90%;text-align:center}
+  .toast.show{opacity:1}.toast.err{background:var(--red)}
+  .hint{font-size:12px;color:var(--mut);margin-top:6px}
+  .brand{font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.5px;margin-inline-start:4px}
+  .site-footer{text-align:center;color:var(--mut);font-size:12px;padding:24px 14px 8px;line-height:1.8}
+  .site-footer b{color:var(--txt)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Route<span>X</span> <small class="brand">by DAHAB</small></div>
+  <div class="hdr-right">
+    <nav class="tabs" id="tabs">
+      <button data-view="passengerView">راكب</button>
+      <button data-view="driverView">سائق</button>
+      <button data-view="adminView" class="hidden">أدمن</button>
+    </nav>
+    <button class="ghost-sm hidden" id="logoutBtn">خروج</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SETUP -->
+  <section id="setupView" class="card hidden">
+    <h2>الإعداد مطلوب</h2>
+    <p class="muted">لسه ما اتحطش رابط Supabase والمفتاح.</p>
+    <p class="muted" style="margin-top:8px">افتح الملف في محرر نصوص، وفي أول كود الـ script ابدل <b>PUT_PROJECT_URL_HERE</b> و <b>PUT_ANON_KEY_HERE</b> بالقيم من Supabase (Project Settings &gt; API)، وبعدين احفظ وحدّث الصفحة.</p>
+    <p class="hint">ملحوظة: الـ anon key آمن يبقى في الواجهة. متحطش أبداً مفتاح service_role.</p>
+  </section>
+
+  <!-- AUTH -->
+  <section id="authView" class="card hidden">
+    <h2>تسجيل الدخول</h2>
+    <div id="emailStep">
+      <input id="email" type="email" placeholder="name@email.com" autocomplete="email">
+      <button class="btn" id="sendCodeBtn">ابعت كود الدخول</button>
+    </div>
+    <div id="codeStep" class="hidden">
+      <p class="muted" id="codeHint"></p>
+      <input id="code" inputmode="numeric" maxlength="8" placeholder="الكود" autocomplete="one-time-code">
+      <button class="btn green" id="verifyBtn">دخول</button>
+      <button class="btn ghost" id="backBtn">تغيير الإيميل</button>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="appView" class="hidden">
+
+    <!-- PASSENGER -->
+    <section id="passengerView">
+      <div class="card">
+        <h2>خط الرحلة</h2>
+        <div class="row">
+          <div><strong>أكتوبر ↔ رمسيس</strong><div class="muted">الأجرة حسب العربية</div></div>
+          <span class="pill">Pilot</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>العربيات المتاحة <span class="badge" id="availCount">0</span></h2>
+        <div id="vehicleList"></div>
+      </div>
+      <div class="card">
+        <h2>حجزي</h2>
+        <div id="myBooking"></div>
+      </div>
+    </section>
+
+    <!-- DRIVER -->
+    <section id="driverView" class="hidden">
+      <div class="card hidden" id="claimCard"></div>
+      <div id="driverPanel" class="hidden">
+        <div class="card">
+          <h2>دورك في الموقف</h2>
+          <div class="q-big" id="qPos">-</div>
+          <div class="muted center" id="qMsg"></div>
+          <button class="btn green" id="startBtn">🚐 بدء الرحلة</button>
+          <button class="btn red hidden" id="endBtn">⏹ إنهاء الرحلة</button>
+        </div>
+        <div class="card">
+          <h2>الركاب</h2>
+          <div id="paxList"></div>
+        </div>
+        <div class="card">
+          <h2>اليوم</h2>
+          <div class="stat-grid">
+            <div class="stat"><div class="v" id="dRev">0</div><div class="l">جنيه</div></div>
+            <div class="stat"><div class="v" id="dTrips">0</div><div class="l">رحلات منتهية</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="adminView" class="hidden">
+      <div class="card">
+        <h2>لوحة التحكم</h2>
+        <div class="stat-grid">
+          <div class="stat"><div class="v" id="adTrips">0</div><div class="l">رحلات اليوم</div></div>
+          <div class="stat"><div class="v" id="adBookings">0</div><div class="l">حجوزات نشطة</div></div>
+          <div class="stat"><div class="v" id="adDrivers">0</div><div class="l">سواقين مسجلين</div></div>
+          <div class="stat"><div class="v" id="adRevenue">0</div><div class="l">إيراد اليوم (ج.م)</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>الرحلات الجارية</h2>
+        <div id="adActive"></div>
+      </div>
+      <div class="card">
+        <h2>الأسطول</h2>
+        <div id="adFleet"></div>
+      </div>
+      <div class="card">
+        <h2>إضافة عربية</h2>
+        <input id="nvName" placeholder="اسم العربية">
+        <input id="nvPlate" placeholder="رقم اللوحة">
+        <input id="nvSeats" type="number" placeholder="عدد الكراسي (افتراضي 14)">
+        <input id="nvFare" type="number" placeholder="الأجرة بالجنيه (افتراضي 15)">
+        <button class="btn" id="addVehicleBtn">إضافة</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div>RouteX · منصة تابعة لـ <b>DAHAB</b></div>
+  <div>تصميم وتطوير: <b>Ahmed Dahab</b> — Senior Electrical Engineer</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+  SUPABASE_URL: 'PUT_PROJECT_URL_HERE',
+  SUPABASE_ANON_KEY: 'PUT_ANON_KEY_HERE',
+};
+
+/* ================= HELPERS ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shortCode = id => String(id).slice(0, 6).toUpperCase();
+const freeOf = v => Math.max(0, v.seats - v.seats_taken);
+
+const ERR = {
+  not_authenticated: 'سجّل دخولك الأول',
+  vehicle_full: 'العربية ممتلئة',
+  already_has_booking: 'عندك حجز نشط بالفعل',
+  vehicle_not_accepting: 'العربية مش متاحة للحجز دلوقتي',
+  vehicle_not_found: 'العربية مش موجودة',
+  booking_not_found: 'الحجز مش موجود',
+  cannot_cancel: 'مينفعش تلغي الحجز دلوقتي',
+  not_driver: 'انت مش مسجل كسائق للعربية دي',
+  already_claimed: 'انت مسجل على عربية بالفعل',
+  vehicle_claimed: 'العربية دي اتسجلت لسائق تاني',
+  trip_already_active: 'الرحلة شغالة بالفعل',
+  not_your_turn: 'مش دورك في الموقف',
+  trip_not_active: 'مفيش رحلة شغالة',
+  cannot_board: 'الراكب ده اتأكد ركوبه قبل كده',
+};
+function errMsg(e) {
+  const m = e?.message || '';
+  const k = Object.keys(ERR).find(k => m.includes(k));
+  return k ? ERR[k] : 'حصل خطأ: ' + m;
+}
+
+let toastT;
+function toast(msg, err = false) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (err ? ' err' : '');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.className = 'toast', 2400);
+}
+
+/* ================= STATE ================= */
+let sb = null;
+let uid = null;
+let isAdmin = false;
+let vehicles = [];
+let bookings = [];   // active only: booked / boarded (RLS-filtered per role)
+let trips = [];      // today only
+let currentView = 'passengerView';
+let firstLoad = true;
+let refreshT = null, pollT = null, chan = null;
+let notifiedFor = new Set();
+let claimKey = '';
+let pendingEmail = '';
+
+/* ================= SCREENS ================= */
+function showScreen(name) {
+  ['setupView', 'authView', 'appView'].forEach(id => $(id).classList.toggle('hidden', id !== name));
+}
+function showView(v) {
+  currentView = v;
+  ['passengerView', 'driverView', 'adminView'].forEach(id => $(id).classList.toggle('hidden', id !== v));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  render();
+}
+
+/* ================= AUTH ================= */
+async function sendCode() {
+  const email = $('email').value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return toast('اكتب إيميل صحيح', true);
+  const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  if (error) return toast(error.message, true);
+  pendingEmail = email;
+  $('codeHint').textContent = 'اتبعت كود على ' + email;
+  $('emailStep').classList.add('hidden');
+  $('codeStep').classList.remove('hidden');
+}
+async function verifyCode() {
+  const token = $('code').value.trim();
+  if (!token) return toast('اكتب الكود', true);
+  const { error } = await sb.auth.verifyOtp({ email: pendingEmail, token, type: 'email' });
+  if (error) toast(error.message, true);
+}
+
+function clearAll() {
+  vehicles = []; bookings = []; trips = [];
+  isAdmin = false; firstLoad = true; notifiedFor = new Set(); claimKey = '';
+}
+
+function init() {
+  if (!window.supabase) {
+    $('setupView').querySelector('p').textContent = 'تعذر تحميل مكتبة Supabase. اتأكد من الإنترنت وحدّث الصفحة.';
+    return showScreen('setupView');
+  }
+  if (CONFIG.SUPABASE_URL.startsWith('PUT_') || CONFIG.SUPABASE_ANON_KEY.startsWith('PUT_')) {
+    return showScreen('setupView');
+  }
+
+  sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+
+  $('sendCodeBtn').onclick = sendCode;
+  $('verifyBtn').onclick = verifyCode;
+  $('backBtn').onclick = () => {
+    $('codeStep').classList.add('hidden');
+    $('emailStep').classList.remove('hidden');
+  };
+  $('logoutBtn').onclick = () => sb.auth.signOut();
+  $('startBtn').onclick = startTrip;
+  $('endBtn').onclick = endTrip;
+  $('addVehicleBtn').onclick = addVehicle;
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => showView(b.dataset.view));
+
+  sb.auth.onAuthStateChange((_ev, session) => {
+    const user = session?.user ?? null;
+    if (!user) {
+      uid = null;
+      clearInterval(pollT);
+      clearAll();
+      $('logoutBtn').classList.add('hidden');
+      return showScreen('authView');
+    }
+    if (user.id !== uid) {
+      uid = user.id;
+      enterApp();
+    }
+  });
+}
+
+async function enterApp() {
+  showScreen('appView');
+  $('logoutBtn').classList.remove('hidden');
+
+  const { data } = await sb.from('admins').select('user_id').eq('user_id', uid).maybeSingle();
+  isAdmin = !!data;
+  document.querySelector('#tabs [data-view="adminView"]').classList.toggle('hidden', !isAdmin);
+  if (!isAdmin && currentView === 'adminView') currentView = 'passengerView';
+
+  await refresh();
+
+  if (!chan) {
+    chan = sb.channel('routex-live')
+      .on('postgres_changes', { event: '*', schema: 'public' }, scheduleRefresh)
+      .subscribe();
+  }
+  clearInterval(pollT);
+  pollT = setInterval(refresh, 20000); // safety net if realtime drops
+
+  showView(currentView);
+}
+
+/* ================= DATA ================= */
+function scheduleRefresh() {
+  clearTimeout(refreshT);
+  refreshT = setTimeout(refresh, 300);
+}
+
+async function refresh() {
+  if (!uid || !sb) return;
+  const since = new Date(); since.setHours(0, 0, 0, 0);
+
+  const [v, b, t] = await Promise.all([
+    sb.from('vehicles').select('*').order('queue_pos'),
+    sb.from('bookings').select('id,vehicle_id,passenger_id,status').in('status', ['booked', 'boarded']),
+    sb.from('trips').select('*').gte('started_at', since.toISOString()).order('started_at', { ascending: false }),
+  ]);
+  if (v.error || b.error || t.error) return toast('تعذر تحميل البيانات، جاري المحاولة', true);
+
+  const prevActive = new Set(vehicles.filter(x => x.status === 'active').map(x => x.id));
+  vehicles = v.data;
+  bookings = b.data;
+  trips = t.data;
+
+  checkTripStartNotice(prevActive);
+  render();
+}
+
+function myBooking() {
+  return bookings.find(b => b.passenger_id === uid) || null;
+}
+function myVehicle() {
+  return vehicles.find(v => v.driver_id === uid) || null;
+}
+
+function checkTripStartNotice(prevActive) {
+  if (firstLoad) { firstLoad = false; return; }
+  const mine = myBooking();
+  if (!mine) return;
+  const veh = vehicles.find(x => x.id === mine.vehicle_id);
+  if (veh?.status === 'active' && !prevActive.has(veh.id) && !notifiedFor.has(mine.id)) {
+    notifiedFor.add(mine.id);
+    toast('🚐 بدأت الرحلة — اتجه للعربية');
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification('RouteX', { body: 'بدأت الرحلة، اتجه للعربية' });
+    }
+  }
+}
+
+/* ================= RENDER ================= */
+function render() {
+  if (!uid) return;
+  if (currentView === 'passengerView') renderPassenger();
+  if (currentView === 'driverView') renderDriver();
+  if (currentView === 'adminView') renderAdmin();
+}
+
+/* ----- Passenger ----- */
+function renderPassenger() {
+  const mine = myBooking();
+  const openCount = vehicles.filter(v => v.status === 'waiting' && freeOf(v) > 0).length;
+  $('availCount').textContent = openCount;
+
+  $('vehicleList').innerHTML = vehicles.length ? vehicles.map(v => {
+    const free = freeOf(v);
+    const active = v.status === 'active';
+    const full = !active && free === 0;
+    const [label, cls] = active ? ['في الطريق', 'tag-wait'] : full ? ['ممتلئة', 'tag-full'] : ['متاحة', 'tag-go'];
+    const disabled = active || full || !!mine;
+    const pct = v.seats ? (v.seats_taken / v.seats) * 100 : 0;
+    return `
+      <div class="vehicle ${disabled ? 'dim' : ''}">
+        <div class="v-head">
+          <div><div class="v-name">${esc(v.name)}</div><div class="muted sm">${esc(v.plate)}</div></div>
+          <span class="v-tag ${cls}">${label}</span>
+        </div>
+        <div class="seats-bar"><div class="seats-fill" style="width:${pct}%"></div></div>
+        <div class="row nb">
+          <span class="muted">${free} كرسي متاح · ${v.fare} ج.م</span>
+          <button class="small-btn" ${disabled ? 'disabled' : ''} onclick="bookSeat('${v.id}')">احجز</button>
+        </div>
+      </div>`;
+  }).join('') : '<div class="empty">لا توجد عربيات بعد</div>';
+
+  if (!mine) {
+    $('myBooking').innerHTML = '<div class="empty">لا يوجد حجز نشط</div>';
+    return;
+  }
+  const veh = vehicles.find(x => x.id === mine.vehicle_id);
+  let statusTxt;
+  if (mine.status === 'boarded') statusTxt = '🚐 أنت في الرحلة';
+  else if (veh?.status === 'active') statusTxt = 'الرحلة بدأت — اركب مع السواق';
+  else statusTxt = '✅ محجوز — في انتظار الرحلة';
+  const cancellable = mine.status === 'booked' && veh?.status === 'waiting';
+
+  $('myBooking').innerHTML = `
+    <div class="row"><span class="muted">العربية</span><strong>${esc(veh?.name || '—')}</strong></div>
+    <div class="row"><span class="muted">رقم الحجز</span><strong>#${shortCode(mine.id)}</strong></div>
+    <div class="row"><span class="muted">الحالة</span><strong class="green">${statusTxt}</strong></div>
+    ${cancellable ? `<button class="btn red sm" onclick="cancelBooking('${mine.id}')">إلغاء الحجز</button>` : ''}`;
+}
+
+async function bookSeat(vid) {
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission().catch(() => {});
+  }
+  const { error } = await sb.rpc('book_seat', { p_vehicle: vid });
+  if (error) return toast(errMsg(error), true);
+  toast('✅ تم الحجز');
+  refresh();
+}
+
+async function cancelBooking(bid) {
+  if (!confirm('تأكيد إلغاء الحجز؟')) return;
+  const { error } = await sb.rpc('cancel_booking', { p_booking: bid });
+  if (error) return toast(errMsg(error), true);
+  toast('تم إلغاء الحجز');
+  refresh();
+}
+
+/* ----- Driver ----- */
+function renderDriver() {
+  const mv = myVehicle();
+
+  if (!mv) {
+    claimKey = claimKey || 'init';
+    $('driverPanel').classList.add('hidden');
+    $('claimCard').classList.remove('hidden');
+    const free = vehicles.filter(v => !v.driver_id);
+    const key = free.map(v => v.id).join(',');
+    if (key !== claimKey) {
+      claimKey = key;
+      $('claimCard').innerHTML = `
+        <h2>اختار عربيتك</h2>
+        ${free.length
+          ? `<select id="claimSel">${free.map(v => `<option value="${v.id}">${esc(v.name)} — ${esc(v.plate)}</option>`).join('')}</select>
+             <button class="btn" onclick="claimVehicle()">تسجيل على العربية دي</button>`
+          : '<div class="empty">كل العربيات مسجلة لسواقين. كلم الأدمن.</div>'}`;
+    }
+    return;
+  }
+
+  claimKey = '';
+  $('claimCard').classList.add('hidden');
+  $('driverPanel').classList.remove('hidden');
+
+  const active = mv.status === 'active';
+  const waiting = vehicles.filter(v => v.status === 'waiting').sort((a, b) => a.queue_pos - b.queue_pos);
+  const idx = waiting.findIndex(v => v.id === mv.id);
+
+  $('qPos').textContent = active ? '🚐' : (idx + 1);
+  $('qMsg').textContent = active ? 'الرحلة شغالة الآن'
+    : idx === 0 ? 'دورك الآن — ابدأ التحميل'
+    : `قدامك ${idx} عربية في الدور`;
+  $('startBtn').classList.toggle('hidden', active);
+  $('endBtn').classList.toggle('hidden', !active);
+
+  const pax = bookings.filter(b => b.vehicle_id === mv.id);
+  $('paxList').innerHTML = pax.length ? pax.map(b => `
+    <div class="p-item">
+      <div>
+        <div class="nm">حجز #${shortCode(b.id)}</div>
+        <div class="muted sm">${b.status === 'boarded' ? '✅ ركب' : 'في انتظار الركوب'}</div>
+      </div>
+      ${b.status === 'booked' && active ? `<button class="small-btn green-bg" onclick="confirmBoard('${b.id}')">تأكيد الركوب</button>` : ''}
+    </div>`).join('') : '<div class="empty">لا يوجد ركاب محجوزين</div>';
+
+  const mine = trips.filter(t => t.vehicle_id === mv.id);
+  $('dRev').textContent = mine.reduce((s, t) => s + (t.revenue || 0), 0);
+  $('dTrips').textContent = mine.filter(t => t.ended_at).length;
+}
+
+async function claimVehicle() {
+  const id = $('claimSel')?.value;
+  if (!id) return;
+  const { error } = await sb.rpc('claim_vehicle', { p_vehicle: id });
+  if (error) return toast(errMsg(error), true);
+  toast('✅ اتسجلت على العربية');
+  refresh();
+}
+
+async function startTrip() {
+  const mv = myVehicle();
+  if (!mv) return;
+  const { error } = await sb.rpc('start_trip', { p_vehicle: mv.id });
+  if (error) return toast(errMsg(error), true);
+  toast('🚐 بدأت الرحلة');
+  refresh();
+}
+
+async function endTrip() {
+  const mv = myVehicle();
+  if (!mv) return;
+  if (!confirm('إنهاء الرحلة؟ الركاب اللي متأكدش ركوبهم هيتسجلوا "لم يركب".')) return;
+  const { data, error } = await sb.rpc('end_trip', { p_vehicle: mv.id });
+  if (error) return toast(errMsg(error), true);
+  toast(`🏁 انتهت الرحلة — الإيراد ${data} ج.م`);
+  refresh();
+}
+
+async function confirmBoard(bid) {
+  const { error } = await sb.rpc('confirm_boarding', { p_booking: bid });
+  if (error) return toast(errMsg(error), true);
+  toast('✅ تم تأكيد الركوب');
+  refresh();
+}
+
+/* ----- Admin ----- */
+function renderAdmin() {
+  const activeV = vehicles.filter(v => v.status === 'active');
+  $('adTrips').textContent = trips.length;
+  $('adBookings').textContent = bookings.length;
+  $('adDrivers').textContent = vehicles.filter(v => v.driver_id).length;
+  $('adRevenue').textContent = trips.reduce((s, t) => s + (t.revenue || 0), 0);
+
+  $('adActive').innerHTML = activeV.length ? activeV.map(v => `
+    <div class="row">
+      <div><strong>${esc(v.name)}</strong>
+        <div class="muted sm">${bookings.filter(b => b.vehicle_id === v.id).length} حجز</div></div>
+      <span class="v-tag tag-go">جارية</span>
+    </div>`).join('') : '<div class="empty">لا توجد رحلات جارية</div>';
+
+  $('adFleet').innerHTML = vehicles.length ? vehicles.map(v => `
+    <div class="row">
+      <div><strong>${esc(v.name)}</strong>
+        <div class="muted sm">${esc(v.plate)} · ${v.driver_id ? 'عليها سواق' : 'بدون سواق'} · دور ${v.queue_pos} · ${v.status === 'active' ? 'جارية' : 'منتظرة'}</div></div>
+      ${v.driver_id && v.status === 'waiting' ? `<button class="small-btn ghost-btn" onclick="releaseDriver('${v.id}')">فك السواق</button>` : ''}
+    </div>`).join('') : '<div class="empty">لا توجد عربيات</div>';
+}
+
+async function releaseDriver(id) {
+  if (!confirm('فك السواق من العربية؟')) return;
+  const { error } = await sb.from('vehicles').update({ driver_id: null }).eq('id', id);
+  if (error) return toast(errMsg(error), true);
+  toast('تم فك السواق');
+  refresh();
+}
+
+async function addVehicle() {
+  const name = $('nvName').value.trim();
+  const plate = $('nvPlate').value.trim();
+  const seats = parseInt($('nvSeats').value, 10) || 14;
+  const fare = parseInt($('nvFare').value, 10) || 15;
+  if (!name || !plate) return toast('اكتب اسم ورقم العربية', true);
+  const queue_pos = Math.max(0, ...vehicles.map(v => v.queue_pos)) + 1;
+  const { error } = await sb.from('vehicles').insert({ name, plate, seats, fare, queue_pos });
+  if (error) return toast(errMsg(error), true);
+  $('nvName').value = ''; $('nvPlate').value = '';
+  toast('✅ اتضافت العربية');
+  refresh();
+}
+
+/* ================= BOOT ================= */
+init();
+</script>
+</body>
+</html>

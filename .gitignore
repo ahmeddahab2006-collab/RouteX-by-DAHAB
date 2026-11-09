@@ -1,0 +1,16 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets (never commit keys)
+.env
+.env.*
+*.key
+service_role*
+
+# Dependencies / builds (added later for the Capacitor APK step)
+node_modules/
+android/
+dist/
