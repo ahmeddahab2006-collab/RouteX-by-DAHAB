@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "dev.pages.routex_by_dahab.dddaf3f2.twa",
+      "sha256_cert_fingerprints": [
+        "25:6E:7F:CA:DA:71:65:7F:2E:68:14:2F:73:45:C7:AF:F8:63:42:82:2A:2C:88:25:EB:88:BE:15:AE:1E:C4:EB"
+      ]
+    }
+  }
+]
